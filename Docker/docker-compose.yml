@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:15   # 👈 FIX: use stable version (avoid 18 issue)
+    container_name: mydb
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: mydatabase
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data   # works with v15
+
+volumes:
+  db_data:
